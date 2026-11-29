@@ -1,0 +1,154 @@
+:root {
+  --vermelho: #d6403f;
+  --creme: #ece6dc;
+  --escuro: #2b2b2b;
+  --bg: #c9b8ac;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Neve caindo */
+.floco {
+  position: fixed;
+  top: -20px;
+  color: #fff;
+  opacity: .85;
+  animation: cair linear infinite;
+  pointer-events: none;
+  z-index: 5;
+}
+@keyframes cair {
+  to { transform: translateY(110vh) translateX(30px); }
+}
+
+/* Cartão */
+.cartao {
+  position: relative;
+  width: min(92vw, 380px);
+  height: min(92dvh, 680px);
+  background: var(--creme);
+  border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.25);
+  overflow: hidden;
+}
+.tela {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 22px 28px;
+}
+.tela.ativa { display: flex; animation: entrar .5s ease; }
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Topo vermelho com o Papai Noel */
+.topo {
+  width: calc(100% + 44px);
+  height: 150px;
+  background: var(--vermelho);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+.topo-baixo {
+  height: 90px;
+  align-items: center;
+}
+.titulo-topo {
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+.noel { width: 200px; animation: subir 3s ease-in-out infinite; }
+@keyframes subir {
+  0%, 100% { transform: translateY(18px); }
+  50%      { transform: translateY(0); }
+}
+.olho {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: piscar 4s infinite;
+}
+@keyframes piscar {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96%           { transform: scaleY(.1); }
+}
+
+h1 {
+  font-size: 2.6rem;
+  line-height: .95;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--escuro);
+  letter-spacing: -1px;
+}
+h1 .v { color: var(--vermelho); }
+.sub { margin-top: 18px; font-size: 1.05rem; color: var(--escuro); }
+
+button {
+  margin-top: auto;
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 6px;
+  background: var(--escuro);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .15s;
+}
+button:active { transform: scale(.97); }
+
+/* Escolha do nome */
+.nomes { width: 100%; display: grid; gap: 12px; margin-top: 20px; }
+.nomes button {
+  margin: 0;
+  background: #fff;
+  color: var(--escuro);
+  border: 2px solid var(--vermelho);
+  font-size: 1.1rem;
+}
+
+/* Resultado */
+.sorteado {
+  margin: 10px 0 6px;
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--vermelho);
+  text-transform: uppercase;
+  animation: pop .6s cubic-bezier(.2,1.6,.4,1);
+}
+@keyframes pop {
+  from { transform: scale(.2); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+.info {
+  margin-top: auto;
+  width: 100%;
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  border-left: 5px solid var(--vermelho);
+  text-align: left;
+  line-height: 1.6;
+}
+.info strong { color: var(--vermelho); }
+.aviso { font-size: .8rem; margin-top: 12px; opacity: .6; }
