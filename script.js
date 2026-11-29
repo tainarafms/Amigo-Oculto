@@ -1,7 +1,33 @@
 // ====== CONFIGURAÇÃO ======
 const NOMES = ["Tainara", "Luís", "Isabeli", "Fernanda"];
-const SEMENTE = 2812; // troque este número para mudar o resultado do sorteio
+const EMOJIS = ["🎁", "🎄", "⭐", "🔔"];
+const SEMENTE = 2812; // trocar este número muda o resultado do sorteio
 const CHAVE = "amigoOculto2026";
+
+const FALAS_NOEL = [
+  "HO HO HO! 🎄",
+  "Cadê o meu biscoito? 🍪",
+  "Fui eu que sorteei! 🎅",
+  "Não vale espiar! 🙈",
+  "Já fez a lista? 📝",
+  "Sou o Noel, não o Google! 🤓",
+  "Cuidado com o Wi-Fi das renas 🦌"
+];
+
+const FRASES_RESULTADO = [
+  "Agora é caprichar no presente (e na cara de paisagem) 😏",
+  "Dica: meia só vale se for bem bonita 🧦",
+  "Guarde esse segredo a sete chaves 🔐",
+  "Se contar pra alguém, o Papai Noel corta o seu Wi-Fi 📶"
+];
+
+const FRASES_SUSPENSE = [
+  "Chamando os duendes...",
+  "Embaralhando os nomes...",
+  "Perguntando pro Papai Noel...",
+  "Consultando as renas...",
+  "Quase lá... 🥁"
+];
 
 // ====== SORTEIO (todos os celulares chegam no mesmo resultado) ======
 function gerador(a) {
@@ -36,31 +62,116 @@ function mostrar(id) {
   document.getElementById(id).classList.add("ativa");
 }
 
-function revelar(nome) {
-  document.getElementById("resultado").textContent = SORTEIO[nome];
-  mostrar("tela3");
-}
-
 function lembrado() {
   try { return localStorage.getItem(CHAVE); } catch (e) { return null; }
 }
 
+function revelar(nome, jaViu) {
+  const indice = NOMES.indexOf(nome);
+  document.getElementById("resultado").textContent = SORTEIO[nome];
+  document.getElementById("fraseResultado").textContent = jaViu
+    ? "Já te contei, esqueceu? 😏 Continua sendo essa pessoa aí."
+    : FRASES_RESULTADO[indice % FRASES_RESULTADO.length];
+  mostrar("tela3");
+  if (!jaViu) confete();
+}
+
+// ====== SUSPENSE ======
+function sortearComSuspense(nome) {
+  const roleta = document.getElementById("roleta");
+  const frase = document.getElementById("fraseSuspense");
+  mostrar("telaSorteio");
+
+  let passos = 0;
+  const total = 28;
+  const timer = setInterval(() => {
+    roleta.textContent = NOMES[Math.floor(Math.random() * NOMES.length)];
+    frase.textContent = FRASES_SUSPENSE[Math.floor(passos / 6) % FRASES_SUSPENSE.length];
+    passos++;
+    if (passos >= total) {
+      clearInterval(timer);
+      roleta.textContent = SORTEIO[nome];
+      setTimeout(() => revelar(nome, false), 700);
+    }
+  }, 100);
+}
+
+// ====== CONFETE ======
+function confete() {
+  const cores = ["#d6403f", "#f4b942", "#2e8b57", "#ffffff", "#4aa3df"];
+  const emojis = ["🎉", "🎁", "⭐", "❄️"];
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement("div");
+    c.className = "confete";
+    if (i % 4 === 0) {
+      c.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      c.style.fontSize = 16 + Math.random() * 10 + "px";
+    } else {
+      c.style.width = "8px";
+      c.style.height = "12px";
+      c.style.background = cores[Math.floor(Math.random() * cores.length)];
+    }
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.animationDuration = 2 + Math.random() * 2.5 + "s";
+    c.style.animationDelay = Math.random() * 0.6 + "s";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5500);
+  }
+}
+
+// ====== JANELA DE CONFIRMAÇÃO ======
+let nomeEscolhido = null;
+const modal = document.getElementById("modal");
+
+function abrirModal(nome) {
+  nomeEscolhido = nome;
+  document.getElementById("modalTexto").textContent =
+    "Você é mesmo " + nome + "? Se estiver mentindo, o Papai Noel vai saber! 🎅👀";
+  modal.classList.add("aberto");
+}
+
+document.getElementById("modalSim").addEventListener("click", () => {
+  modal.classList.remove("aberto");
+  try { localStorage.setItem(CHAVE, nomeEscolhido); } catch (e) {}
+  sortearComSuspense(nomeEscolhido);
+});
+
+document.getElementById("modalNao").addEventListener("click", () => {
+  modal.classList.remove("aberto");
+});
+
+// ====== BOTÕES ======
 document.getElementById("btnDescubra").addEventListener("click", () => {
   const salvo = lembrado();
-  if (salvo && SORTEIO[salvo]) revelar(salvo);
+  if (salvo && SORTEIO[salvo]) revelar(salvo, true);
   else mostrar("tela2");
 });
 
+document.getElementById("btnEsconder").addEventListener("click", () => {
+  mostrar("tela1");
+});
+
 const lista = document.getElementById("listaNomes");
-NOMES.forEach(nome => {
+NOMES.forEach((nome, i) => {
   const b = document.createElement("button");
-  b.textContent = nome;
-  b.addEventListener("click", () => {
-    if (!confirm("Você é " + nome + "?")) return;
-    try { localStorage.setItem(CHAVE, nome); } catch (e) {}
-    revelar(nome);
-  });
+  b.textContent = EMOJIS[i] + "  " + nome;
+  b.addEventListener("click", () => abrirModal(nome));
   lista.appendChild(b);
+});
+
+// ====== PAPAI NOEL CLICÁVEL ======
+const noel = document.getElementById("noel");
+const balao = document.getElementById("balao");
+let falaAtual = 0;
+
+noel.addEventListener("click", () => {
+  falaAtual = (falaAtual + 1) % FALAS_NOEL.length;
+  balao.textContent = FALAS_NOEL[falaAtual];
+  balao.classList.remove("troca");
+  noel.classList.remove("pulo");
+  void balao.offsetWidth; // reinicia as animações
+  balao.classList.add("troca");
+  noel.classList.add("pulo");
 });
 
 // ====== NEVE ======
