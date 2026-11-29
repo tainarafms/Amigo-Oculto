@@ -13,57 +13,74 @@
   <!-- TELA 1: Abertura -->
   <section class="tela ativa" id="tela1">
     <div class="topo">
-      <svg class="noel" viewBox="0 0 200 150">
-        <!-- rosto -->
+      <div class="balao" id="balao">HO HO HO! 🎄</div>
+      <svg class="noel" id="noel" viewBox="0 0 200 150">
         <ellipse cx="100" cy="100" rx="46" ry="40" fill="#f7c9b6"/>
-        <!-- gorro -->
         <path d="M28 72 Q28 8 100 8 Q172 8 172 72 Z" fill="#b92f2f"/>
         <circle cx="100" cy="8" r="11" fill="#fff"/>
         <rect x="22" y="62" width="156" height="26" rx="13" fill="#fff"/>
-        <!-- olhos -->
         <ellipse class="olho" cx="82" cy="100" rx="5" ry="6" fill="#2b2b2b"/>
         <ellipse class="olho" cx="118" cy="100" rx="5" ry="6" fill="#2b2b2b"/>
-        <!-- bochechas e nariz -->
         <circle cx="68" cy="112" r="7" fill="#f2a1a1" opacity=".7"/>
         <circle cx="132" cy="112" r="7" fill="#f2a1a1" opacity=".7"/>
         <circle cx="100" cy="112" r="10" fill="#e86f6f"/>
-        <!-- barba -->
         <path d="M48 118 Q100 104 152 118 Q155 160 100 160 Q45 160 48 118 Z" fill="#fff"/>
         <circle cx="88" cy="124" r="12" fill="#fff"/>
         <circle cx="112" cy="124" r="12" fill="#fff"/>
         <ellipse cx="100" cy="112" rx="10" ry="9" fill="#e86f6f"/>
       </svg>
     </div>
-    <h1>Este Natal<br><span class="v">seja um</span><br>amigo<br><span class="v">oculto!</span></h1>
-    <p class="sub">Descubra quem você vai presentear 🎁</p>
-    <button id="btnDescubra">Descubra</button>
+    <h1>Psiu!<br><span class="v">Tem um</span><br>segredo<br><span class="v">pra você</span></h1>
+    <p class="sub">Descubra quem vai ganhar o seu presente 🎁<br><small>(e já vá preparando o bolso)</small></p>
+    <button id="btnDescubra">Descobrir agora 👀</button>
   </section>
 
   <!-- TELA 2: Quem é você? -->
   <section class="tela" id="tela2">
     <div class="topo topo-baixo">
-      <span class="titulo-topo">Quem é você? 🎄</span>
+      <span class="titulo-topo">Quem é você, criatura? 🕵️</span>
     </div>
-    <p class="sub">Toque no seu nome para ver o seu amigo oculto.</p>
+    <p class="sub">Toque no seu nome. E só no seu, hein!</p>
     <div class="nomes" id="listaNomes"></div>
-    <p class="aviso">Escolha só o seu! Depois que você ver, esse celular fica travado no seu nome. 🤫</p>
+    <p class="aviso">Depois que você ver, esse celular fica trancado no seu nome. O Papai Noel está de olho 👀</p>
+  </section>
+
+  <!-- TELA: Sorteando -->
+  <section class="tela" id="telaSorteio">
+    <div class="topo topo-baixo">
+      <span class="titulo-topo">Sorteando... 🎰</span>
+    </div>
+    <div class="roleta" id="roleta">?</div>
+    <p class="sub" id="fraseSuspense">Chamando os duendes...</p>
   </section>
 
   <!-- TELA 3: Resultado -->
   <section class="tela" id="tela3">
     <div class="topo topo-baixo">
-      <span class="titulo-topo">Seu amigo oculto é... 🎅</span>
+      <span class="titulo-topo">Seu amigo oculto é... 🥁</span>
     </div>
     <div class="sorteado" id="resultado"></div>
-    <p class="sub">Shhh, é segredo! 🤐</p>
+    <p class="sub frase" id="fraseResultado"></p>
     <div class="info">
-      <strong>📅 Data:</strong> 28 de dezembro<br>
-      <strong>⏰ Horário:</strong> a combinar<br>
-      <strong>📍 Local:</strong> a combinar<br>
-      <strong>🎁 Presente:</strong> a combinar
+      <strong>📅 Quando:</strong> 28 de dezembro (já anota na agenda!)<br>
+      <strong>⏰ Hora:</strong> a combinar no grupo<br>
+      <strong>📍 Onde:</strong> a combinar no grupo<br>
+      <strong>🎁 Valor:</strong> combinem no grupo, sem passar vergonha 😅
     </div>
+    <button class="btn-esconder" id="btnEsconder">Esconder o segredo 🙈</button>
   </section>
 
+</div>
+
+<!-- Janela de confirmação -->
+<div class="modal" id="modal">
+  <div class="modal-caixa">
+    <p id="modalTexto"></p>
+    <div class="modal-botoes">
+      <button class="sim" id="modalSim">Sou eu! ✅</button>
+      <button class="nao" id="modalNao">Ops, errei 😅</button>
+    </div>
+  </div>
 </div>
 
 <script src="script.js"></script>
