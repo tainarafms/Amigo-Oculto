@@ -1,24 +1,26 @@
 // ====== CONFIGURAÇÃO ======
 const NOMES = ["Tainara", "Luís", "Isabeli", "Fernanda"];
-const EMOJIS = ["🎁", "🎄", "⭐", "🔔"];
+const CORES = ["#e0524f", "#f7e27b", "#4aa3df", "#7ccf8a"];
 const SEMENTE = 2812; // trocar este número muda o resultado do sorteio
 const CHAVE = "amigoOculto2026";
 
 const FALAS_NOEL = [
-  "HO HO HO! 🎄",
-  "Cadê o meu biscoito? 🍪",
-  "Fui eu que sorteei! 🎅",
-  "Não vale espiar! 🙈",
-  "Já fez a lista? 📝",
-  "Sou o Noel, não o Google! 🤓",
-  "Cuidado com o Wi-Fi das renas 🦌"
+  "Toque em mim!",
+  "Ho ho ho!",
+  "Cadê o meu biscoito?",
+  "Fui eu que sorteei!",
+  "Não vale espiar!",
+  "Já fez a sua lista?",
+  "As renas estão de olho.",
+  "Sou o Noel, não o Google!",
+  "Esse segredo é só seu."
 ];
 
 const FRASES_RESULTADO = [
-  "Agora é caprichar no presente (e na cara de paisagem) 😏",
-  "Dica: meia só vale se for bem bonita 🧦",
-  "Guarde esse segredo a sete chaves 🔐",
-  "Se contar pra alguém, o Papai Noel corta o seu Wi-Fi 📶"
+  "Agora é caprichar no presente e na cara de paisagem.",
+  "Dica: pense no que a pessoa gosta, não no que você gosta.",
+  "Guarde esse segredo a sete chaves.",
+  "Se contar pra alguém, o Papai Noel corta o seu Wi-Fi."
 ];
 
 const FRASES_SUSPENSE = [
@@ -26,7 +28,7 @@ const FRASES_SUSPENSE = [
   "Embaralhando os nomes...",
   "Perguntando pro Papai Noel...",
   "Consultando as renas...",
-  "Quase lá... 🥁"
+  "Quase lá..."
 ];
 
 // ====== SORTEIO (todos os celulares chegam no mesmo resultado) ======
@@ -70,7 +72,7 @@ function revelar(nome, jaViu) {
   const indice = NOMES.indexOf(nome);
   document.getElementById("resultado").textContent = SORTEIO[nome];
   document.getElementById("fraseResultado").textContent = jaViu
-    ? "Já te contei, esqueceu? 😏 Continua sendo essa pessoa aí."
+    ? "Já te contei, esqueceu? Continua sendo essa pessoa."
     : FRASES_RESULTADO[indice % FRASES_RESULTADO.length];
   mostrar("tela3");
   if (!jaViu) confete();
@@ -98,18 +100,18 @@ function sortearComSuspense(nome) {
 
 // ====== CONFETE ======
 function confete() {
-  const cores = ["#d6403f", "#f4b942", "#2e8b57", "#ffffff", "#4aa3df"];
-  const emojis = ["🎉", "🎁", "⭐", "❄️"];
+  const cores = ["#c9433f", "#f7e27b", "#7ccf8a", "#ffffff", "#4aa3df"];
   for (let i = 0; i < 60; i++) {
     const c = document.createElement("div");
     c.className = "confete";
-    if (i % 4 === 0) {
-      c.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-      c.style.fontSize = 16 + Math.random() * 10 + "px";
+    c.style.background = cores[Math.floor(Math.random() * cores.length)];
+    if (i % 3 === 0) {
+      c.style.width = "9px";
+      c.style.height = "9px";
+      c.style.borderRadius = "50%";
     } else {
       c.style.width = "8px";
-      c.style.height = "12px";
-      c.style.background = cores[Math.floor(Math.random() * cores.length)];
+      c.style.height = "13px";
     }
     c.style.left = Math.random() * 100 + "vw";
     c.style.animationDuration = 2 + Math.random() * 2.5 + "s";
@@ -126,7 +128,7 @@ const modal = document.getElementById("modal");
 function abrirModal(nome) {
   nomeEscolhido = nome;
   document.getElementById("modalTexto").textContent =
-    "Você é mesmo " + nome + "? Se estiver mentindo, o Papai Noel vai saber! 🎅👀";
+    "Você é mesmo " + nome + "? Se estiver mentindo, o Papai Noel vai saber.";
   modal.classList.add("aberto");
 }
 
@@ -154,33 +156,35 @@ document.getElementById("btnEsconder").addEventListener("click", () => {
 const lista = document.getElementById("listaNomes");
 NOMES.forEach((nome, i) => {
   const b = document.createElement("button");
-  b.textContent = EMOJIS[i] + "  " + nome;
+  b.textContent = nome;
+  b.style.setProperty("--cor", CORES[i % CORES.length]);
   b.addEventListener("click", () => abrirModal(nome));
   lista.appendChild(b);
 });
 
 // ====== PAPAI NOEL CLICÁVEL ======
-const noel = document.getElementById("noel");
+const santa = document.getElementById("santa");
 const balao = document.getElementById("balao");
 let falaAtual = 0;
 
-noel.addEventListener("click", () => {
+santa.addEventListener("click", () => {
   falaAtual = (falaAtual + 1) % FALAS_NOEL.length;
   balao.textContent = FALAS_NOEL[falaAtual];
   balao.classList.remove("troca");
-  noel.classList.remove("pulo");
+  santa.classList.remove("ri");
   void balao.offsetWidth; // reinicia as animações
   balao.classList.add("troca");
-  noel.classList.add("pulo");
+  santa.classList.add("ri");
 });
 
 // ====== NEVE ======
 for (let i = 0; i < 30; i++) {
   const f = document.createElement("div");
+  const tamanho = 3 + Math.random() * 5;
   f.className = "floco";
-  f.textContent = "❄";
+  f.style.width = tamanho + "px";
+  f.style.height = tamanho + "px";
   f.style.left = Math.random() * 100 + "vw";
-  f.style.fontSize = 10 + Math.random() * 14 + "px";
   f.style.animationDuration = 6 + Math.random() * 8 + "s";
   f.style.animationDelay = -Math.random() * 10 + "s";
   document.body.appendChild(f);
