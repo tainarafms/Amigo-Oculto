@@ -1,8 +1,8 @@
 // ====== CONFIGURAÇÃO ======
 const NOMES = ["Tainara", "Luís", "Isabeli", "Fernanda"];
 const CORES = ["#e0524f", "#f7e27b", "#4aa3df", "#7ccf8a"];
-const SEMENTE = 2812; // trocar este número muda o resultado do sorteio
-const CHAVE = "amigoOculto2026";
+const SEMENTE = 100015; // trocar este número muda o resultado do sorteio
+const CHAVE = "amigoOculto2026-valendo"; // trocar esta chave faz o site perguntar o nome de novo
 
 const FALAS_NOEL = [
   "Toque em mim!",
